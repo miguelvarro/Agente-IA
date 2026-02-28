@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MV Technical Assistant</title>
+
+<style>
+:root{
+  --bg0:#050507;
+  --bg1:#0a0a0f;
+  --ink:#f3f4f6;
+  --muted:rgba(243,244,246,.65);
+  --muted2:rgba(243,244,246,.55);
+
+  --orange:#ff6a00;
+  --orange2:#ff9a2e;
+  --orange3:#ff3d00;
+
+  --border:rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  color:var(--ink);
+  min-height:100vh;
+  overflow:hidden;
+
+  background:
+    radial-gradient(1200px 800px at 15% 10%, rgba(255,106,0,.15), transparent 55%),
+    linear-gradient(180deg,var(--bg0),var(--bg1));
+}
+
+/* ---------- LAYOUT ---------- */
+
+.wrap{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+
+  /* CLAVE para que el parallax 3D funcione */
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+}
+
+.card{
+  width:min(920px,100%);
+  padding:64px 44px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(120% 120% at 15% 0%, rgba(255,106,0,.18) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(14,14,18,.85), rgba(10,10,14,.95));
+  box-shadow:
+    0 30px 100px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,106,0,.12);
+  backdrop-filter:blur(10px);
+  transform-style:preserve-3d;
+  will-change: transform;
+  transition: box-shadow .3s ease;
+  position:relative;
+}
+
+.card-content{
+  position:relative;
+  z-index:2;
+}
+
+/* ---------- BADGE ---------- */
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:12px;
+  border:1px solid rgba(255,106,0,.35);
+  color:var(--orange2);
+  margin-bottom:18px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:radial-gradient(circle at 30% 30%, var(--orange2), var(--orange3));
+}
+
+/* ---------- TÍTULO ---------- */
+
+h1{
+  margin:0 0 16px;
+  font-size:52px;
+  font-weight:900;
+  letter-spacing:-.5px;
+
+  /* Fallback visible */
+  color:#ffffff;
+
+  background:linear-gradient(90deg,#fff,var(--orange));
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ---------- SUBTÍTULO ---------- */
+
+.subtitle{
+  margin:0 0 26px;
+  font-size:18px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* ---------- TERMINAL ---------- */
+
+.terminalLine{
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:13px;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:26px;
+}
+
+.prompt{color:var(--orange2)}
+
+.cursor{
+  width:10px;
+  height:16px;
+  background:var(--orange);
+  animation:blink 1s steps(2) infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+/* ---------- CHIPS ---------- */
+
+.features{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.chip{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.chip i{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:var(--orange);
+}
+
+/* ---------- HINT ---------- */
+
+.hint{
+  margin-top:24px;
+  font-size:12px;
+  color:var(--muted2);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+  <div class="card" id="parallaxCard">
+    <div class="card-content">
+
+      <div class="badge">
+        <span class="dot"></span>
+        AI · Developer Assistant
+      </div>
+
+      <h1>Asistente Técnico Inteligente</h1>
+
+      <p class="subtitle">
+        Respuestas especializadas en programación, desarrollo web y arquitectura de software.
+      </p>
+
+      <div class="terminalLine">
+        <span class="prompt">miguel@agent</span>:
+        ~ $
+        pregunta "¿Qué necesitas?"
+        <span class="cursor"></span>
+      </div>
+
+      <div class="features">
+        <span class="chip"><i></i>PHP</span>
+        <span class="chip"><i></i>JavaScript</span>
+        <span class="chip"><i></i>SQL</span>
+        <span class="chip"><i></i>Arquitectura</span>
+        <span class="chip"><i></i>DevOps</span>
+      </div>
+
+      <div class="hint">
+        Abre el asistente abajo a la derecha y lanza una consulta.
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+window.AGENT_CONFIG = {
+  endpoint: "/SelfProjects/Agente-IA/agent.php",
+  siteToken: "SITE_TOKEN_CAMBIAME_123",
+  title: "Asistente técnico",
+  placeholder: "Pregunta de programación…"
+};
+</script>
+
+<script src="./agent.js"></script>
+
+<script>
+(function(){
+  const card = document.getElementById("parallaxCard");
+  if (!card) return;
+
+  // Si algo pisa el transform, este script lo volverá a aplicar en cada frame.
+  const MAX_TILT = 6;   // grados
+  const MAX_MOVE = 10;  // px
+  const LERP = 0.10;    // suavizado
+
+  let hovering = false;
+
+  let targetRX = 0, targetRY = 0, targetX = 0, targetY = 0;
+  let curRX = 0, curRY = 0, curX = 0, curY = 0;
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function setTargetsFromMouse(clientX, clientY){
+    const r = card.getBoundingClientRect();
+    const px = (clientX - r.left) / r.width;   // 0..1
+    const py = (clientY - r.top) / r.height;   // 0..1
+
+    const dx = clamp((px - 0.5) * 2, -1, 1);   // -1..1
+    const dy = clamp((py - 0.5) * 2, -1, 1);
+
+    targetRY = dx * MAX_TILT;
+    targetRX = -dy * MAX_TILT;
+
+    targetX = dx * MAX_MOVE;
+    targetY = dy * MAX_MOVE;
+  }
+
+  card.addEventListener("mouseenter", () => { hovering = true; });
+  card.addEventListener("mouseleave", () => {
+    hovering = false;
+    targetRX = targetRY = targetX = targetY = 0;
+  });
+
+  card.addEventListener("mousemove", (e) => {
+    if (!hovering) return;
+    setTargetsFromMouse(e.clientX, e.clientY);
+  });
+
+  function tick(){
+    curRX += (targetRX - curRX) * LERP;
+    curRY += (targetRY - curRY) * LERP;
+    curX  += (targetX  - curX)  * LERP;
+    curY  += (targetY  - curY)  * LERP;
+
+    card.style.transform =
+      `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) ` +
+      `rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg)`;
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+
+</body>
+</html>
